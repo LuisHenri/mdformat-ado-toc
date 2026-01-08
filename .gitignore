@@ -13,7 +13,7 @@ __pycache__/
 
 build/
 dist/
-src/
+*.egg-info/
 
 # Add your folders to ignore here
 output/

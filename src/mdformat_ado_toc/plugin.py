@@ -22,7 +22,7 @@ def _toc_block_rule(
     line = state.src[pos:maximum]
 
     # Check if line contains [[_TOC_]] (with optional whitespace)
-    match = re.match(r"^\s*\[\[_TOC_\]\]\s*$", line)
+    match = re.match(r"^\s*\[\[_TOC_]]\s*$", line)
     if not match:
         return False
 
@@ -51,7 +51,6 @@ def update_mdit(mdit: MarkdownIt) -> None:
 
 def _render_ado_toc(node: RenderTreeNode, context: RenderContext) -> str:
     """Render the Azure DevOps TOC block."""
-    context["tight"] = True
     return "[[_TOC_]]"
 
 
