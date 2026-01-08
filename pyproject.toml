@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdformat-ado-toc"
+version = "0.0.1"
+description = "MDFormat plugin that preserves Azure DevOps [[_TOC_]] directive"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Luís Henrique Allebrandt Schünemann"}]
+requires-python = ">=3.10"
+dependencies = [
+    "mdformat>=1.0.0",
+    "markdown-it-py>=3.0.0",
+]
+
+[dependency-groups]
+lint = [
+    "docformatter>=1.7.7",
+    "mdformat>=1.0.0",
+    "ruff>=0.12.1",
+]
+test = [
+    "pytest>=8.4.1",
+    "pytest-cov>=6.2.1",
+]
+
+#[project.entry-points."mdformat.plugins"]
+#mdformat_ado_toc = "mdformat_ado_toc:plugin"
+
+[project.entry-points."mdformat.parser_extension"]
+"ado_toc" = "mdformat_ado_toc"
