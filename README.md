@@ -1,4 +1,4 @@
-# mdformat-ado-toc
+﻿# mdformat-ado-toc
 
 An `mdformat` plugin that preserves Azure DevOps' `[[_TOC_]]` directive.
 `mdformat` normally escapes it to `\[\[_TOC_\]\]`. This plugin treats it
@@ -27,6 +27,21 @@ pip install -e .
 ```bash
 mdformat document.md --extensions ado_toc
 ```
+
+### Usage as [pre-commit] hook
+
+You can run `mdformat` (with this plugin) automatically before commits using `pre-commit`.\
+Just add the following to your .pre-commit-config.yaml:
+
+```yaml
+- repo: https://github.com/executablebooks/mdformat
+  rev: 1.0.0
+  hooks:
+    - id: mdformat
+      additional_dependencies:
+        - mdformat-ado-toc  # This plugin
+```
+
 
 ### Python API
 
@@ -71,3 +86,4 @@ The plugin implements a custom markdown-it parser rule that:
 
 MIT
 
+[pre-commit]: https://pre-commit.com/
