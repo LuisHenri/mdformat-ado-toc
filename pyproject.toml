@@ -22,6 +22,7 @@ dependencies = [
     "mdformat>=1.0.0",
     "markdown-it-py>=3.0.0",
 ]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
@@ -51,3 +52,15 @@ lint = [
 
 [project.entry-points."mdformat.parser_extension"]
 "ado_toc" = "mdformat_ado_toc"
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+extend-select = ["I", "E"]
+
+[tool.docformatter]
+recursive = true
+# See documentation for exact `black` behavior
+# https://docformatter.readthedocs.io/en/latest/configuration.html#a-note-on-options-to-control-styles
+black = true
