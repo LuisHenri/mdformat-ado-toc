@@ -1,6 +1,6 @@
 [project]
 name = "mdformat-ado-toc"
-version = "0.0.1"
+version = "0.0.2"
 description = "MDFormat plugin that preserves Azure DevOps [[_TOC_]] directive"
 readme = "README.md"
 license = "MIT"
